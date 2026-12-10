@@ -10,9 +10,10 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Lift extends SubsystemBase {
     private static TalonFX liftMotor;
+    private static double moveVoltage = 12;
 
     public Lift() {
-        liftMotor = new TalonFX(15);
+        liftMotor = new TalonFX(24);
 
         TalonFXConfiguration config = new TalonFXConfiguration();
         config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
@@ -20,11 +21,11 @@ public class Lift extends SubsystemBase {
     }
 
     public Command up() {
-        return run(() -> liftMotor.setVoltage(12));
+        return run(() -> liftMotor.setVoltage(moveVoltage));
     }
 
     public Command down() {
-        return run(() -> liftMotor.setVoltage(-12));
+        return run(() -> liftMotor.setVoltage(-1 * moveVoltage));
     }
 
     public Command off() {
